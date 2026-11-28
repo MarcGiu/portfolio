@@ -1,0 +1,333 @@
+/* =========================
+   TOKENS AND GLOBAL SETTINGS
+========================= */
+
+:root {
+    --background: #151515;
+    --text: #f2f2f2;
+    --secondary-text: #a6a6a6;   /* about 7:1 contrast on the background */
+    --accent: #c5a3ff;
+    --border: #333333;
+
+    --content-width: 1200px;
+    --gap: 2rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1, h2, h3, p, ul {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--text);
+    color: var(--background);
+    z-index: 10;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   HEADER AND NAVIGATION
+========================= */
+
+.site-header {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
+}
+
+.logo {
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
+
+.main-nav a {
+    color: var(--secondary-text);
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: var(--text);
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: 2rem;
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.intro {
+    padding: 3rem 0 2rem;
+}
+
+.intro h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.1;
+}
+
+.intro p {
+    margin-top: 1rem;
+    color: var(--secondary-text);
+    font-size: 1.125rem;
+}
+
+
+/* =========================
+   PROJECT GRID
+========================= */
+
+.work-section {
+    padding: 3rem 0;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--gap);
+}
+
+.project-card {
+    position: relative;   /* lets the title link cover the whole card */
+}
+
+.project-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: var(--border);   /* shown while the image loads */
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.02);
+}
+
+.project-card h3 {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+}
+
+/* the whole card is clickable, but only the title is announced as the link */
+.project-card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.project-card p {
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   REEL
+========================= */
+
+.reel-section {
+    padding: 3rem 0;
+}
+
+.video {
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+}
+
+.video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* =========================
+   ABOUT AND CONTACT
+========================= */
+
+.about-section,
+.contact-section {
+    padding: 4rem 0;
+    max-width: 44rem;
+}
+
+.about-section p,
+.contact-section p {
+    color: var(--secondary-text);
+}
+
+.about-section p + p {
+    margin-top: 1rem;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 1rem;
+}
+
+.contact-links a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.site-footer p {
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s ease;
+}
+
+.social-links a:hover {
+    opacity: 0.6;
+}
+
+.social-links img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+
+/* =========================
+   SMALL SCREENS
+========================= */
+
+@media (max-width: 600px) {
+
+    .site-header,
+    .site-footer {
+        flex-direction: column;
+    }
+
+    .site-header,
+    main,
+    .site-footer {
+        padding: 1.25rem;
+    }
+
+    .intro {
+        padding: 2rem 0 1rem;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
