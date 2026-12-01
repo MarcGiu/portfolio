@@ -4,6 +4,7 @@
 
 :root {
     --background: #151515;
+    --background-alt: #0d0d0d;   /* slightly darker band for alternating sections */
     --text: #f2f2f2;
     --secondary-text: #a6a6a6;   /* about 7:1 contrast on the background */
     --accent: #c5a3ff;
@@ -11,6 +12,11 @@
 
     --content-width: 1200px;
     --gap: 2rem;
+
+    /* side padding that keeps content centered at --content-width,
+       while backgrounds stay full width */
+    --gutter-min: 2rem;
+    --gutter: max(var(--gutter-min), calc((100% - var(--content-width)) / 2));
 }
 
 *,
@@ -20,7 +26,7 @@
 }
 
 body,
-h1, h2, h3, p, ul {
+h1, h2, h3, p, ul, ol {
     margin: 0;
     padding: 0;
 }
@@ -43,7 +49,8 @@ a {
     text-decoration: none;
 }
 
-ul {
+ul,
+ol {
     list-style: none;
 }
 
@@ -51,6 +58,12 @@ img {
     display: block;
     max-width: 100%;
     height: auto;
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    line-height: 1.2;
 }
 
 
@@ -83,9 +96,7 @@ a:focus-visible {
 ========================= */
 
 .site-header {
-    max-width: var(--content-width);
-    margin-inline: auto;
-    padding: 2rem;
+    padding: 2rem var(--gutter);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -116,23 +127,32 @@ a:focus-visible {
 
 
 /* =========================
-   MAIN CONTENT
+   HOME: HERO
 ========================= */
 
-main {
-    max-width: var(--content-width);
-    margin-inline: auto;
-    padding: 2rem;
-}
-
-h2 {
-    margin-bottom: 1.5rem;
-    font-size: 2rem;
-    line-height: 1.2;
-}
-
 .intro {
-    padding: 3rem 0 2rem;
+    --hero-blur: 10px;
+    --hero-opacity: 0.2;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(2.5rem, 8vw, 6rem) var(--gutter);
+}
+
+/* the hero image sits behind the text, blurred and semi-transparent */
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--hero-blur) * -2);   /* hides the blurred edges */
+    z-index: -1;
+    background: url("../assets/images/tumbnail_2026.webp") center / cover no-repeat;
+    filter: blur(var(--hero-blur));
+    opacity: var(--hero-opacity);
+}
+
+.intro-box {
+    max-width: 36rem;
 }
 
 .intro h1 {
@@ -142,18 +162,35 @@ h2 {
 
 .intro p {
     margin-top: 1rem;
-    color: var(--secondary-text);
     font-size: 1.125rem;
+}
+
+
+/* =========================
+   HOME: SECTIONS (alternating backgrounds)
+========================= */
+
+.work-section,
+.reel-section,
+.about-section,
+.contact-section {
+    padding: 4rem var(--gutter);
+}
+
+.work-section,
+.about-section {
+    background-color: var(--background);
+}
+
+.reel-section,
+.contact-section {
+    background-color: var(--background-alt);
 }
 
 
 /* =========================
    PROJECT GRID
 ========================= */
-
-.work-section {
-    padding: 3rem 0;
-}
 
 .project-grid {
     display: grid;
@@ -199,16 +236,13 @@ h2 {
    REEL
 ========================= */
 
-.reel-section {
-    padding: 3rem 0;
-}
-
 .video {
     aspect-ratio: 16 / 9;
     background-color: #000;
 }
 
-.video iframe {
+.video iframe,
+.video video {
     width: 100%;
     height: 100%;
     border: 0;
@@ -219,14 +253,9 @@ h2 {
    ABOUT AND CONTACT
 ========================= */
 
-.about-section,
-.contact-section {
-    padding: 4rem 0;
-    max-width: 44rem;
-}
-
 .about-section p,
 .contact-section p {
+    max-width: 44rem;
     color: var(--secondary-text);
 }
 
@@ -252,9 +281,7 @@ h2 {
 ========================= */
 
 .site-footer {
-    max-width: var(--content-width);
-    margin-inline: auto;
-    padding: 2rem;
+    padding: 2rem var(--gutter);
     border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
@@ -292,24 +319,242 @@ h2 {
 
 
 /* =========================
+   PROJECT PAGES
+========================= */
+
+.project-page {
+    max-width: calc(60rem + 2 * var(--gutter-min));
+    margin-inline: auto;
+    padding-inline: var(--gutter-min);
+}
+
+.project-header {
+    padding: 3rem 0 2rem;
+}
+
+.project-header h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.1;
+}
+
+.lead {
+    margin-top: 1rem;
+    max-width: 40rem;
+    color: var(--secondary-text);
+    font-size: 1.125rem;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.project-meta dt {
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.project-meta dd {
+    margin: 0;
+}
+
+.project-page figure {
+    margin: 0;
+}
+
+.project-page img {
+    width: 100%;
+    height: auto;   /* every image keeps its own proportions, nothing is cropped */
+}
+
+.project-hero {
+    margin-bottom: 2rem;
+}
+
+figcaption {
+    margin-top: 0.5rem;
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+.project-section {
+    padding: 2rem 0;
+}
+
+/* text stays in a readable column; images and video use the full width */
+.project-section h2,
+.project-section h3,
+.project-section p {
+    max-width: 44rem;
+}
+
+.project-section h3 {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.project-section p {
+    color: var(--secondary-text);
+}
+
+.project-section p + p {
+    margin-top: 1rem;
+}
+
+.project-section .video,
+.project-section .step-row,
+.project-section .step-column,
+.project-section .gallery {
+    margin-top: 1.5rem;
+}
+
+/* a row of images that always stays on one line and scales with the screen */
+.step-row {
+    --cols: 4;   /* number of images in the row */
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(0.25rem, 1.5vw, 1rem);
+}
+
+.step-row-3 {
+    --cols: 3;
+}
+
+/* two rows one after the other: same spacing as the gap */
+.project-section .step-row + .step-row {
+    margin-top: clamp(0.25rem, 1.5vw, 1rem);
+}
+
+.step-row figcaption {
+    font-size: clamp(0.65rem, 2.2vw, 0.9rem);
+}
+
+/* images one under the other */
+.step-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+/* render gallery: two columns, "wide" items span both */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--gap);
+}
+
+.gallery-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gallery li {
+    min-width: 0;
+}
+
+.gallery .wide {
+    grid-column: 1 / -1;
+}
+
+.project-link {
+    padding: 1rem 0;
+    color: var(--secondary-text);
+}
+
+.project-link a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.project-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 1.5rem 0 3rem;
+    border-top: 1px solid var(--border);
+}
+
+.project-nav span {
+    display: block;
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+}
+
+.project-nav a:hover {
+    color: var(--accent);
+}
+
+
+/* role breakdown (who did what) */
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem var(--gap);
+    margin-top: 1rem;
+}
+
+.role-list {
+    margin-top: 0.5rem;
+}
+
+.role-list li {
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.project-section .step-column figure,
+.gallery figure {
+    margin: 0;
+}
+
+.project-note {
+    padding: 1rem 0;
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+}
+
+figcaption strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+
+/* =========================
    SMALL SCREENS
 ========================= */
 
 @media (max-width: 600px) {
+
+    :root {
+        --gutter-min: 1.25rem;
+        --gap: 1rem;
+    }
 
     .site-header,
     .site-footer {
         flex-direction: column;
     }
 
-    .site-header,
-    main,
-    .site-footer {
-        padding: 1.25rem;
+    .work-section,
+    .reel-section,
+    .about-section,
+    .contact-section {
+        padding-block: 3rem;
     }
 
-    .intro {
-        padding: 2rem 0 1rem;
+    .gallery,
+    .gallery-3 {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
