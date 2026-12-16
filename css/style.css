@@ -126,6 +126,18 @@ a:focus-visible {
 }
 
 
+/* language switch (last item of the main menu) */
+.lang-switch a {
+    padding: 0.15rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.lang-switch a:hover {
+    border-color: var(--secondary-text);
+}
+
+
 /* =========================
    HOME: HERO
 ========================= */
@@ -339,7 +351,7 @@ a:focus-visible {
 
 .lead {
     margin-top: 1rem;
-    max-width: 40rem;
+    
     color: var(--secondary-text);
     font-size: 1.125rem;
 }
@@ -385,13 +397,6 @@ figcaption {
 
 .project-section {
     padding: 2rem 0;
-}
-
-/* text stays in a readable column; images and video use the full width */
-.project-section h2,
-.project-section h3,
-.project-section p {
-    max-width: 44rem;
 }
 
 .project-section h3 {
