@@ -99,7 +99,6 @@ a:focus-visible {
     padding: 2rem var(--gutter);
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
     gap: 1rem 2rem;
 }
@@ -108,6 +107,10 @@ a:focus-visible {
     font-weight: bold;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.main-nav {
+    margin-left: auto;   /* menu and language switch go to the right */
 }
 
 .main-nav ul {
@@ -126,14 +129,17 @@ a:focus-visible {
 }
 
 
-/* language switch (last item of the main menu) */
-.lang-switch a {
+/* language switch */
+.lang-switch {
     padding: 0.15rem 0.75rem;
     border: 1px solid var(--border);
     border-radius: 999px;
+    color: var(--secondary-text);
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.lang-switch a:hover {
+.lang-switch:hover {
+    color: var(--text);
     border-color: var(--secondary-text);
 }
 
@@ -538,16 +544,38 @@ figcaption strong {
    SMALL SCREENS
 ========================= */
 
-@media (max-width: 600px) {
+@media (max-width: 750px) {
 
     :root {
         --gutter-min: 1.25rem;
         --gap: 1rem;
     }
 
-    .site-header,
     .site-footer {
         flex-direction: column;
+    }
+
+    /* logo and language switch on the first line, menu on the line below */
+    .site-header {
+        gap: 1rem;
+    }
+
+    .lang-switch {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .main-nav {
+        order: 3;
+        margin-left: 0;
+        flex-basis: 100%;
+    }
+
+    /* stacked images with captions: more space between one image and the next,
+       so each caption clearly belongs to the image above it */
+    .step-column:has(figcaption),
+    .gallery:has(figcaption) {
+        gap: 2.5rem;
     }
 
     .work-section,
