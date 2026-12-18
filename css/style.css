@@ -132,15 +132,17 @@ a:focus-visible {
 /* language switch */
 .lang-switch {
     padding: 0.15rem 0.75rem;
-    border: 1px solid var(--border);
+    border: 1px solid #4a4a4a;   /* plain value, no variable: always drawn */
     border-radius: 999px;
-    color: var(--secondary-text);
+    color: #a6a6a6;
+    white-space: nowrap;
+    line-height: 1.5;
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .lang-switch:hover {
-    color: var(--text);
-    border-color: var(--secondary-text);
+    color: #f2f2f2;
+    border-color: #a6a6a6;
 }
 
 
@@ -544,7 +546,7 @@ figcaption strong {
    SMALL SCREENS
 ========================= */
 
-@media (max-width: 750px) {
+@media (max-width: 600px) {
 
     :root {
         --gutter-min: 1.25rem;
@@ -555,20 +557,29 @@ figcaption strong {
         flex-direction: column;
     }
 
-    /* logo and language switch on the first line, menu on the line below */
+    /* logo and language switch on the first line, menu on the line below
+       (grid areas instead of "order": same result, more predictable) */
     .site-header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "logo lang"
+            "nav  nav";
+        align-items: center;
         gap: 1rem;
     }
 
+    .logo {
+        grid-area: logo;
+    }
+
     .lang-switch {
-        order: 2;
-        margin-left: auto;
+        grid-area: lang;
     }
 
     .main-nav {
-        order: 3;
+        grid-area: nav;
         margin-left: 0;
-        flex-basis: 100%;
     }
 
     /* stacked images with captions: more space between one image and the next,
